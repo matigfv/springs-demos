@@ -1,16 +1,18 @@
 spring:
   application:
     name: spring-ai-agent-demo
+  main:
+    banner-mode: off
   ai:
-    google:
-      genai:
-        api-key: ${GOOGLE_API_KEY}
     ollama:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
         model: ${OLLAMA_MODEL:gemma4:12b}
         temperature: 0.0
+        think: false
+      embedding:
+        model: nomic-embed-text
 
 logging:
   level:
-    org.springframework.ai: DEBUG
+    root: warn
