@@ -9,8 +9,26 @@ The `main` branch contains the base project. Each additional demo is available i
 | Branch | Description |
 |---|---|
 | [`source-streaming`](https://github.com/matigfv/springs-demos/tree/source-streaming) | Source code for the YouTube video tutorial about source streaming. |
+| [`spring-kafka`](https://github.com/matigfv/springs-demos/tree/spring-kafka) | Source code for the YouTube video tutorial about Spring Kafka, Kafka Streams, dead letter queues and share consumers. |
 
 More demos will be added over time.
+
+## How to run the `spring-kafka` demo
+
+An online store publishes orders to Kafka. Each section of the video is a Spring profile. The Kafka broker (`apache/kafka:4.4.0`) starts automatically from `compose.yaml` through Spring Boot Docker Compose support, so Docker must be running. The container is removed when the application stops, which resets all topics and offsets.
+
+| Profile | What it shows |
+|---|---|
+| `grupos` | Consumer groups: `stock` splits the 3 partitions across 3 threads and `notificaciones` receives every order. |
+| `dlt` | `@RetryableTopic` with retries and a dead letter topic for orders with an unknown product. |
+| `streams` | Kafka Streams fraud detection with a 1-minute window, plus a dead letter queue for corrupt records. |
+| `share` | Share consumers (Kafka as a queue) with 10 workers on 3 partitions and a share group dead letter queue. |
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=grupos
+```
+
+In IntelliJ, set the profile in "Active profiles" of the run configuration. Java 25 is required.
 
 ## Base project
 

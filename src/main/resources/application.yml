@@ -1,16 +1,25 @@
 spring:
   application:
-    name: spring-ai-agent-demo
-  ai:
-    google:
-      genai:
-        api-key: ${GOOGLE_API_KEY}
-    ollama:
-      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
-      chat:
-        model: ${OLLAMA_MODEL:gemma4:12b}
-        temperature: 0.0
-
-logging:
-  level:
-    org.springframework.ai: DEBUG
+    name: tienda
+  docker:
+    compose:
+      stop:
+        command: down
+  kafka:
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.value.default.type: com.matigfv.agentdemo.tienda.Pedido
+    streams:
+      application-id: deteccion-fraude
+      cleanup:
+        on-startup: true
+      properties:
+        commit.interval.ms: 1000
+        deserialization.exception.handler: org.apache.kafka.streams.errors.LogAndContinueExceptionHandler
+        errors.dead.letter.queue.topic.name: pedidos-dlq
