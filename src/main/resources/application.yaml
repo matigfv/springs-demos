@@ -7,6 +7,12 @@ spring:
       enabled: true
   http:
     serviceclient:
-      backends:
+      products:
+        base-url: http://localhost:${server.port}
+        read-timeout: 1s
+      stock:
+        base-url: http://localhost:${server.port}
+        read-timeout: 1s
+      reviews:
         base-url: http://localhost:${server.port}
         read-timeout: 1s

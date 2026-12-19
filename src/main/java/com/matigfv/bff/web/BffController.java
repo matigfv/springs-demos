@@ -1,15 +1,15 @@
 package com.matigfv.bff.web;
 
+import com.matigfv.bff.shared.exception.BackendUnavailableException;
+import com.matigfv.bff.web.clients.ProductClient;
+import com.matigfv.bff.web.clients.ReviewClient;
+import com.matigfv.bff.web.clients.StockClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestClientException;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
@@ -55,15 +55,9 @@ class BffController {
     private ReviewClient.Reviews findReviews(long id) {
         try {
             return reviews.find(id);
-        } catch (RestClientException e) {
+        } catch (BackendUnavailableException e) {
             log.info("BFF: reviews unavailable, the page goes without them");
             return null;
         }
-    }
-
-    @ExceptionHandler({RestClientException.class, ExecutionException.class})
-    ProblemDetail backendDown() {
-        log.warn("BFF: a backend the page needs is down, answering 502");
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, "A backend the page needs is down");
     }
 }

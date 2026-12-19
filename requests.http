@@ -1,20 +1,22 @@
-### The three calls the frontend would make without a BFF
+### Los 3 llamados que el frontend haria sin bff
+
+## Productos
 GET http://localhost:8080/api/products/1
 
-###
+### Stocks
 GET http://localhost:8080/api/stock/1
 
-###
+### Reseñas
 GET http://localhost:8080/api/reviews/1
 
-### BFF calling one by one
+### BFF llamando sync
 GET http://localhost:8080/bff/one-by-one/1
 
-### BFF calling in parallel
+### BFF llamando paral
 GET http://localhost:8080/bff/products/1
 
-### Turn reviews off (run again to turn them on)
+###  Sin reseñas
 POST http://localhost:8080/api/reviews/toggle
 
-### Turn products off: the page cannot be built
+### Error sin productos
 POST http://localhost:8080/api/products/toggle

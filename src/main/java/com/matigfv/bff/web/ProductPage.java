@@ -1,5 +1,9 @@
 package com.matigfv.bff.web;
 
+import com.matigfv.bff.web.clients.ProductClient;
+import com.matigfv.bff.web.clients.ReviewClient;
+import com.matigfv.bff.web.clients.StockClient;
+
 import java.math.BigDecimal;
 
 record ProductPage(String name, BigDecimal price, int stock, ReviewClient.Reviews reviews) {
