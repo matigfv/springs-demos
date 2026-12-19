@@ -1,0 +1,20 @@
+### The three calls the frontend would make without a BFF
+GET http://localhost:8080/api/products/1
+
+###
+GET http://localhost:8080/api/stock/1
+
+###
+GET http://localhost:8080/api/reviews/1
+
+### BFF calling one by one
+GET http://localhost:8080/bff/one-by-one/1
+
+### BFF calling in parallel
+GET http://localhost:8080/bff/products/1
+
+### Turn reviews off (run again to turn them on)
+POST http://localhost:8080/api/reviews/toggle
+
+### Turn products off: the page cannot be built
+POST http://localhost:8080/api/products/toggle

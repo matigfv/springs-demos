@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+  http:
+    serviceclient:
+      backends:
+        base-url: http://localhost:${server.port}
+        read-timeout: 1s
