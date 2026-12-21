@@ -1,0 +1,16 @@
+@host = http://localhost:8080
+
+### Equipo valido
+GET {{host}}/equipo?nombres=pikachu,squirtle,bulbasaur
+
+### Tipo repetido (400)
+GET {{host}}/equipo?nombres=pikachu,charmander,charizard
+
+### Faltan Pokemon (400)
+GET {{host}}/equipo?nombres=pikachu,squirtle
+
+### Solo existe en la PokeAPI (200 con pokeapi, 400 en memoria)
+GET {{host}}/equipo?nombres=pikachu,squirtle,snorlax
+
+### No existe en ningun lado (400)
+GET {{host}}/equipo?nombres=pikachu,squirtle,missingno

@@ -14,7 +14,10 @@ Requires Java 25.
 
 ```
 mvn spring-boot:run
+mvn spring-boot:run "-Dspring-boot.run.profiles=pokeapi"
 ```
+
+In IntelliJ: Run configuration, Active profiles, `pokeapi`. Try the endpoint with `request.http`.
 
 | Profile | Effect |
 |---|---|
